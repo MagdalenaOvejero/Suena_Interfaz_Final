@@ -1,0 +1,926 @@
+/* =========================================================
+   SUENA MICROCENTRO — Estética póster / tabla de dB
+========================================================= */
+
+/* Paleta */
+:root{
+  --te-white:#ffffff;
+  --te-gray-light:#f4f4f4;
+  --te-gray-mid:#d4d4d4;
+  --te-black:#111111;
+  --te-orange:#FB5506;
+;
+  --te-blue:#0077cc;
+  --te-red:#ff5050;
+  --te-green:#47b275;
+
+  --franja-top: 160px;
+}
+
+/* Reset básico */
+*{ box-sizing:border-box; user-select:none; }
+html,body{ height:100%; margin:0; }
+
+/* Tipografía base */
+body{
+  color:var(--te-white);
+  background:#000000;
+  font-family:"Roboto Mono", monospace;
+  font-weight:400;
+  letter-spacing:.01em;
+}
+
+/* ===== INTRO ===== */
+#intro{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:flex-start;
+  padding:40px;
+  background:#000000;
+  z-index:9999;
+  transition: opacity .35s ease, visibility .35s ease;
+  overflow:hidden;
+}
+#intro.fade{ opacity:0; visibility:hidden; pointer-events:none; }
+#intro > *{ position:relative; z-index:1; }
+
+.intro-titleGroup{
+  display:block;
+  text-align:left;
+}
+
+/* SUENA ENORME, CENTRADO */
+#intro .intro-titleGroup{
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  text-align: center !important;
+  z-index: 10 !important;
+}
+
+.intro-title{
+  margin:0 0 8px;
+  font-weight:500;
+  font-size:48px;
+  color:#ffffff;
+  text-transform:none;
+  letter-spacing:0.03em;
+}
+
+/* título enorme */
+#intro .intro-title{
+  font-family: "Roboto Mono", monospace !important;
+  font-size: 200px !important;
+  font-weight: 900 !important;
+  color: var(--te-white) !important;
+  letter-spacing: 0.08em !important;
+  margin: 0 !important;
+  text-transform: uppercase !important;
+}
+
+.intro-ext{
+  display:block;
+  margin-top:0;
+  font-weight:400;
+  color:#ffffff;
+  font-size:16px;
+}
+
+/* .mp4 en naranja */
+#intro .intro-ext{
+  color: var(--te-orange) !important;
+  font-weight: 500 !important;
+}
+
+/* Flechas */
+.nav-cta,
+.back-cta{
+  position:fixed;
+  top:40px;
+  width:40px;
+  height:40px;
+  border-radius:0;
+  border:1px solid #ffffff;
+  background:#000000;
+  color:#ffffff;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background .15s ease, color .15s ease;
+  z-index:10000;
+}
+
+/* Flecha intro más grande + derecha */
+.nav-cta{
+  right:40px !important;
+  left:auto !important;
+  width:56px;
+  height:56px;
+}
+
+#intro .nav-cta {
+  position: fixed !important;
+  top: 300px !important;
+  right: 0px !important;
+  margin: 0 !important;
+  transform: translateX(-40px);
+}
+
+/* Flecha volver */
+.back-cta{
+  left:40px;
+}
+
+.nav-cta:hover,
+.back-cta:hover{
+  background:#ffffff;
+  color:#000000;
+}
+
+/* Pager intro (oculto) */
+.pager{
+  position:fixed;
+  bottom:0px !important;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:8px;
+  padding-bottom:12px;
+}
+.pager .dot{
+  width:8px;
+  height:8px;
+  border-radius:0;
+  background:transparent;
+  border:1px solid #ffffff;
+  opacity:.7;
+}
+.pager .dot.active{
+  background:var(--te-orange);
+  border-color:var(--te-orange);
+  opacity:1;
+}
+.pager .dot.active{
+  background:var(--te-orange);
+  border-color:var(--te-orange);
+  opacity:1;
+}
+#intro .pager{
+  display: none !important;
+}
+
+/* Imagen vertical */
+#intro .intro-image{
+  position:fixed;
+  top:0;
+  right:-70vw;
+  width:180vw;
+  height:100vh;
+  transform:rotate(90deg);
+  transform-origin:center center;
+  background-image:url("https://i.imgur.com/Su94VQA.jpeg");
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* ===== APP ===== */
+#app{
+  display:none;
+  height:100%;
+  padding:24px;
+}
+
+/* Chasis */
+.wrap{
+  max-width:1400px;
+  margin:0 auto;
+  padding:16px 16px 20px;
+  background:#000000;
+  border:1px solid #222222;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Head */
+.head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:12px;
+}
+.brand{
+  font-weight:500;
+  letter-spacing:.08em;
+  font-size:18px;
+  text-transform:none;
+  color:#ffffff;
+}
+.badge{ display:none !important; }
+
+/* Grid principal */
+.row{
+  display:grid;
+  flex-grow:1;
+  min-height:0;
+  gap:0;
+  align-items:stretch;
+  grid-template-columns:
+    minmax(210px, 230px)
+    1.1fr
+    minmax(380px, 460px);
+  border-top:1px solid #ffffff;
+  position:relative;
+}
+
+/* Paneles */
+.panel{
+  height:100%;
+  padding:8px 12px 16px;
+  border-right:1px solid #ffffff;
+  display:flex;
+  flex-direction:column;
+  background:transparent;
+  overflow:hidden;
+}
+.panel:last-child{ border-right:none; }
+
+/* Títulos paneles */
+.panel h3{
+  margin:0 0 12px;
+  padding:6px 8px;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.05em;
+  background:transparent;
+  color:#000000;
+  position:relative;
+  z-index:10;
+}
+
+/* Cola de videos título */
+.queue-block .title{
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.05em;
+  padding:6px 8px;
+  background:transparent;
+  position:relative;
+  z-index:10;
+  color:#000000 !important;
+  border:none;
+}
+
+/* ===== Knobs ===== */
+.hw-vertical{ display:flex; flex-direction:column; gap:16px; }
+
+.kblock{
+  border:1px solid #ffffff;
+  background:#000000;
+  padding:10px 10px 12px;
+  color:#ffffff;
+}
+.kblock .title{
+  font-size:12px;
+  margin-bottom:6px;
+}
+
+.knob{
+  --rot:-135deg;
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  margin:4px auto 6px;
+  background:#111111;
+  border:1px solid #ffffff;
+  position:relative;
+  cursor:grab;
+  touch-action:none;
+}
+.knob .face{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  transform:rotate(var(--rot));
+}
+.knob .mark{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--te-orange);
+  border:2px solid #ffffff;
+  margin-top:-32px;
+}
+.kval{
+  text-align:right;
+  font-size:16px;
+  font-weight:500;
+}
+
+/* NÚMERO GRANDE DE dB (debajo del filtro, oculto al inicio viejo) */
+.filtro-db-wrap{
+  margin-top: 6px;
+  margin-bottom: 2px;
+  text-align: center;
+  display:none;
+}
+.filtro-db-value{
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--te-orange);
+}
+
+/* Número decimal del filtro */
+.filtro-cross-readout{
+  margin-top: 4px;
+  text-align:center;
+  font-size:18px;
+  font-weight:600;
+  color:#ffffff;
+}
+
+/* ===== Sectores ===== */
+.secgrid{
+  display:flex;
+  flex-direction:column;
+  margin-bottom:10px;
+  border-top:1px solid #ffffff;
+}
+
+.sector{
+  padding:8px 10px;
+  border-bottom:1px solid #ffffff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  color:#ffffff;
+}
+.sector .dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--te-orange);
+}
+.sector.active{
+  background:var(--te-orange);
+  color:#000000;
+}
+
+/* Igualar estilo sectores */
+#app .sector{
+  font-size:13px !important;
+  font-weight:150 !important;
+  letter-spacing:.05em !important;
+  color:#ffffff !important;
+}
+#app .sector .dot{
+  background:var(--te-orange) !important;
+}
+#app .sector.active{
+  background:var(--te-orange) !important;
+  color:#000000 !important;
+}
+
+/* Separar último sector */
+#app .secgrid .sector:last-child{
+  margin-bottom:18px;
+}
+
+/* Cola un poco más abajo */
+.queue-block {
+  margin-top: 16px !important;
+}
+
+/* ===== Cola ===== */
+.queue-block{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+.queue-square{
+  flex:1;
+  border:none;
+  background:rgba(255,255,255,0.10);
+  overflow:hidden;
+}
+.queue-grid--big{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  width:100%;
+  height:100%;
+  grid-template-columns:repeat(3, 1fr);
+  grid-auto-rows:160px;
+  overflow:auto;
+}
+
+/* Slots */
+.slot{
+  border-right:1px solid #444;
+  border-bottom:1px solid #444;
+  display:block;
+  background:#000000;
+  position:relative;
+  padding:0 !important;
+}
+.slot.empty span{
+  font-size:24px;
+  opacity:.25;
+  color:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+}
+.slot img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.slot-meta{
+  position:absolute;
+  bottom:4px;
+  left:6px;
+  background:rgba(0,0,0,.75);
+  padding:2px 4px;
+  font-size:9px;
+  color:#fff;
+}
+.slot-remove{
+  position:absolute;
+  top:4px;
+  right:6px;
+  background:transparent;
+  border:0;
+  cursor:pointer;
+  opacity:.7;
+  color:#ffffff;
+}
+.slot.current{
+  outline:2px solid var(--te-orange);
+}
+
+/* ===== Controles pantalla ===== */
+.screen-controls{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.transport{
+  width:100%;
+  max-width:480px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:18px auto 0;
+}
+.btn3d{
+  height:30px;
+  padding:0 10px;
+  border:1px solid #000000;
+  background:#ffffff;
+  cursor:pointer;
+  font-size:11px;
+  color:#000000;
+}
+.btn3d:hover{
+  background:var(--te-orange);
+  color:#000000;
+  border-color:#000000;
+}
+#play.active{
+  background:var(--te-orange);
+  color:#000000;
+}
+#fullscreen{ display:none !important; }
+#tempo{
+  background:transparent !important;
+  border:none !important;
+  color:var(--te-orange) !important;
+  font-weight:500 !important;
+}
+
+/* Timeline */
+.timeline{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+  width:100%;
+}
+.scrub{
+  appearance:none;
+  width:100%;
+  height:24px;
+  background:transparent;
+  border:none;
+  margin:5px 0;
+  cursor:pointer;
+  position:relative;
+}
+.scrub::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:1px;
+  background:#ffffff;
+  top:60%;
+  transform:translateY(-50%);
+}
+.scrub::-webkit-slider-thumb{
+  appearance:none;
+  width:12px;
+  height:24px;
+  background:var(--te-orange);
+  border:1px solid #000000;
+  position:relative;
+  z-index:5;
+}
+.scrub::-moz-range-thumb{
+  width:12px;
+  height:24px;
+  background:var(--te-orange);
+  border:1px solid #000000;
+  position:relative;
+  z-index:5;
+}
+.tmark{
+  color:#ffffff;
+}
+
+/* ===== Pantalla ===== */
+.screen-frame{
+  width:100%;
+  max-width:480px;
+  aspect-ratio:16/9;
+  background:#000;
+  border:1px solid #ffffff;
+  overflow:hidden;
+  margin:0 auto;
+}
+.preview-video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Descargar sinfonía */
+.download-wrap{
+  width:100%;
+  max-width:480px;
+  margin:18px auto 0;
+  display:flex;
+  justify-content:flex-start;
+}
+
+/* Flecha volver en app */
+#app .back-cta{
+  width:56px !important;
+  height:56px !important;
+  top:294px !important;
+  left:20px !important;
+  background:#ffffff !important;
+  color:#000000 !important;
+  border:1px solid #000000 !important;
+}
+#app .back-cta svg{
+  stroke:#000000 !important;
+}
+#app .back-cta:hover{
+  background:#000000 !important;
+  color:#ffffff !important;
+  border-color:#ffffff !important;
+}
+#app .back-cta:hover svg{
+  stroke:#ffffff !important;
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1100px){
+  .row{ grid-template-columns:1fr; }
+  .panel{ border-right:none; border-bottom:1px solid #ffffff; }
+}
+@media (max-width:720px){
+  #intro{ padding:24px; }
+}
+
+/* Tipografía global */
+html, body, .wrap, .panel, .kblock, .btn3d, .sector,
+.queue-block .title, .slot, .tag, .brand,
+.intro-title, .intro-ext, .nav-cta, .back-cta {
+  font-family: "Roboto Mono", monospace !important;
+  text-transform:none !important;
+}
+
+/* FRANJA NARANJA top */
+body::before{
+  content:"";
+  display:none;
+}
+body.app-mode::before{
+  content:"";
+  position:fixed;
+  left:0;
+  width:100vw;
+  height:40px;
+  background:var(--te-orange);
+  z-index:2;
+  pointer-events:none;
+  top:var(--franja-top, 160px);
+}
+#app .panel h3,
+#app .queue-block .title,
+#app .brand{
+  position:relative;
+  z-index:10 !important;
+  background:transparent !important;
+}
+
+/* RECTÁNGULO NARANJA detrás títulos */
+html::before{
+  content:"";
+  position:fixed;
+  left:0;
+  right:0;
+  top:75px;
+  height:35px;
+  background:var(--te-orange);
+  z-index:1000 !important;
+  pointer-events:none;
+}
+#app .panel h3,
+#app .queue-block .title,
+#app .brand{
+  position:relative !important;
+  z-index:2000 !important;
+  color:#ffffff !important;
+  background:transparent !important;
+}
+#app .panel h3{
+  transform:translateY(-7px);
+  color:#000000 !important;
+}
+
+/* Segunda franja naranja debajo TRANSICIÓN / COLA */
+.row {
+  position: relative;
+}
+.row::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  width: calc(93.2vw - 430px);
+  top: calc(var(--franja-top) + 143px);
+  height: 36px;
+  background: var(--te-orange);
+  z-index: 1500;
+  pointer-events: none;
+}
+
+/* Ajustes kblocks */
+.panel:first-child .kblock {
+  margin-top: 25px !important;
+}
+.panel:first-child .kblock:first-of-type {
+  margin-top: -1px !important;
+}
+.panel:first-child .kblock:nth-of-type(2) {
+  margin-top: 48px !important;
+}
+
+/* CUADRADO INFO VIDEO */
+.video-info{
+  width:100%;
+  max-width:480px;
+  margin:10px auto 0;
+  padding:8px 10px;
+  border:1px solid #ffffff;
+  background:#000000;
+  font-size:11px;
+  line-height:1.4;
+  color:#ffffff;
+  display:none;
+  min-height: 120px;
+  padding-bottom: 14px;
+}
+.video-info.visible{
+  display:block;
+}
+.video-info-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:4px;
+}
+.video-db{
+  font-size:18px;
+  font-weight:700;
+  color:var(--te-orange);
+}
+.video-db-unit{
+  font-size:12px;
+  font-weight:700;
+  color:var(--te-orange);
+}
+.video-location{
+  font-size:11px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  opacity:.85;
+}
+.video-info-text{
+  font-size:10px;
+  line-height:1.4;
+  opacity:.9;
+}
+
+/* DATA BRUTA */
+.video-info-text.data-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: "Roboto Mono", monospace;
+  font-size: 11px;
+  margin-top: 6px;
+}
+.video-info-text .label {
+  color: var(--te-orange);
+  font-weight: 600;
+}
+.datablock div {
+  display: flex;
+  justify-content: space-between;
+  padding: 1px 0;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+/* Ocultar flechas en app si no las querés */
+#app .nav-cta {
+  display: none !important;
+}
+body.app-mode .nav-cta,
+body.app-mode .back-cta {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Ocultar botón remover slot */
+#app .slot-remove {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ===== NÚMERO GRANDE DE dB DEBAJO DEL FILTRO ===== */
+.db-big-wrap{
+  margin-top: 38px;
+  text-align: center;
+  display: none;         /* aparece solo cuando hay video */
+}
+
+.db-big-value{
+  font-size: 86px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--te-orange);
+  line-height: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.db-big-value .unit{
+  font-size: 22px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* =========================================================
+   AJUSTES FINALES DE ALINEACIÓN
+========================================================= */
+
+/* 1) Bajar un poquito el inicio de la grilla de videos */
+.midWrap .queue-grid--big{
+  margin-top: 14px;
+}
+
+/* 2) Bajar el cuadro de info */
+.video-info{
+  margin-top: 24px !important;
+}
+/* SACAR gris entre título de COLA DE VIDEOS y la grilla */
+.queue-square{
+  background: transparent !important;
+}
+
+/* Subir la grilla de videos */
+.midWrap .queue-grid--big{
+  margin-top: 0px !important;
+  padding-top: 0px !important;
+}
+/* SUBIR un poco el cuadro de info */
+.video-info{
+  margin-top: 24px !important;
+}
+
+/* Ajuste 1 */
+.midWrap .queue-grid--big{
+  margin-top: -6px !important;
+}
+
+/* Ajuste 2 */
+.video-info{
+  margin-top: 18px !important;
+  margin-bottom: -8px !important;
+}
+
+/* Bajar un poco videos */
+.midWrap .queue-grid--big {
+  margin-top: 28px !important;
+  padding-top: 0 !important;
+}
+.slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Subir un poquito la cola */
+.midWrap .queue-grid--big {
+  margin-top: 15px !important;
+}
+
+/* Thumbnails cuadrados */
+.slot img,
+.slot video {
+  border-radius: 0px !important;
+}
+
+/* Cola de videos – título en negro */
+.queue-block .title {
+  color: #000000 !important;
+}
+
+/* Forzar título negro */
+#app .queue-block .title {
+  color: #000000 !important;
+  z-index: 3000 !important;
+  position: relative !important;
+}
+
+/* Remover imagen intro */
+#intro .intro-image {
+  background-image: none !important;
+  display: none !important;
+}
+
+/* INTRO – subtítulo */
+#intro .intro-tagline{
+  margin: 18px 0 0;
+  font-family: "Roboto Mono", monospace;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+  max-width: 420px;
+  line-height: 1.5;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Tagline abajo en negro */
+#intro .intro-tagline {
+  position: fixed !important;
+  bottom: 250px !important;
+  left: 60px !important;
+  width: 420px;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  font-family: "Roboto Mono", monospace !important;
+  font-size: 20px !important;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #000000 !important;
+  z-index: 5000 !important;
+  pointer-events: none;
+}
